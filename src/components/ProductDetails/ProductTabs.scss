@@ -1,0 +1,145 @@
+@import '../../styles/variables';
+
+.product-tabs {
+    background-color: $gray-2;
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+    border: 1px solid $gray-7;
+
+    .tabs-header {
+        display: flex;
+        border-bottom: 1px solid $gray-7;
+        background-color: $gray-3;
+        overflow-x: auto;
+
+        .tab-btn {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            color: $text-secondary;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            min-width: 120px;
+            white-space: nowrap;
+
+            &:hover {
+                color: $text-primary;
+                background-color: rgba($text-primary, 0.05);
+            }
+
+            &.active {
+                color: $text-primary;
+                border-bottom-color: $accent-color;
+                background-color: $gray-2;
+                font-weight: 600;
+            }
+        }
+    }
+
+    .tab-content {
+        padding: 2rem;
+        min-height: 200px;
+        color: $text-secondary;
+        line-height: 1.6;
+
+        .description-content {
+            p {
+                margin-bottom: 1rem;
+            }
+        }
+
+        .specs-table {
+            width: 100%;
+            max-width: 600px;
+            border-collapse: collapse;
+
+            td {
+                padding: 0.75rem 1rem;
+                border-bottom: 1px solid $gray-6;
+
+                &.spec-label {
+                    color: $text-muted;
+                    width: 40%;
+                    font-weight: 500;
+                }
+
+                &.spec-value {
+                    color: $text-primary;
+                    font-weight: 500;
+                }
+            }
+
+            tr:last-child td {
+                border-bottom: none;
+            }
+        }
+
+        .reviews-content {
+            .reviews-list {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+                margin-bottom: 2rem;
+            }
+
+            .review-item {
+                padding-bottom: 1.5rem;
+                border-bottom: 1px solid $gray-6;
+
+                &:last-child {
+                    border-bottom: none;
+                    padding-bottom: 0;
+                }
+
+                .review-header {
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 0.5rem;
+
+                    .user-name {
+                        color: $text-primary;
+                        font-weight: 600;
+                    }
+
+                    .review-date {
+                        color: $text-muted;
+                        font-size: 0.875rem;
+                    }
+                }
+
+                .review-rating {
+                    color: #fbbf24;
+                    font-size: 0.875rem;
+                    margin-bottom: 0.75rem;
+
+                    .empty-stars {
+                        color: $gray-6;
+                    }
+                }
+
+                .review-comment {
+                    color: $text-secondary;
+                }
+            }
+
+            .write-review-btn {
+                background-color: transparent;
+                border: 1px solid $text-primary;
+                color: $text-primary;
+                padding: 0.75rem 1.5rem;
+                border-radius: $border-radius-md;
+                cursor: pointer;
+                transition: $transition-base;
+                font-weight: 500;
+                margin-top: 1rem;
+
+                &:hover {
+                    background-color: $text-primary;
+                    color: $background-color;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,35 @@
+@import '../../../styles/variables';
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); // Default 2 cols on mobile
+    gap: 1rem;
+
+    @media (min-width: $md) {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+
+    @media (min-width: $xl) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    // List View Overrides
+    &.list-view {
+        grid-template-columns: 1fr; // Single column for list view
+        gap: 1rem;
+
+        // Ensure cards take full width
+        .product-card {
+            width: 100%;
+        }
+    }
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem;
+    color: $muted-foreground;
+    font-size: 1.1rem;
+}

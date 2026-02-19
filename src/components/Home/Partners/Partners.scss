@@ -1,0 +1,102 @@
+@import '../../../styles/variables';
+
+.partners-section {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    background-color: rgba($muted, 0.3);
+    border-top: 1px solid $border;
+    border-bottom: 1px solid $border;
+    overflow: hidden;
+
+    @media (min-width: $md) {
+        padding-top: 3rem;
+    }
+
+    .container {
+        margin-bottom: 1.5rem;
+
+        .section-title {
+            text-align: center;
+            font-size: 0.875rem;
+            color: $muted-foreground;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 0;
+        }
+    }
+
+    .partners-container {
+        position: relative;
+
+        .fade-overlay {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 8rem;
+            z-index: 10;
+            pointer-events: none;
+
+            &.left {
+                left: 0;
+                background: linear-gradient(to right, rgba($muted, 0.3), transparent);
+            }
+
+            &.right {
+                right: 0;
+                background: linear-gradient(to left, rgba($muted, 0.3), transparent);
+            }
+        }
+
+        .scroll-track {
+            display: flex;
+            gap: 3rem;
+            animation: scroll 30s linear infinite;
+            width: max-content;
+            padding-left: 3rem;
+
+            .partner-logo {
+                flex-shrink: 0;
+                width: 12rem;
+                height: 5rem;
+                background-color: $background;
+                border: 1px solid $border;
+                border-radius: 0.5rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0 1.5rem;
+                transition: all 0.3s;
+                filter: grayscale(100%);
+                cursor: default;
+
+                &:hover {
+                    filter: grayscale(0%);
+                }
+
+                .brand-text {
+                    font-size: 1.25rem;
+                    font-weight: 700;
+                    color: #9ca3af; // text-gray-400
+                }
+            }
+        }
+    }
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(calc(-100% / 2));
+    }
+
+    /* Ideally we'd calculate exact width. 
+       For "infinite" scroll effect usually we duplicate content and translate by 50% if content is doubled. 
+       Here I manually doubled content in JSX.
+       If scroll track is much wider than screen, translating -50% might break if track isn't exactly double.
+       Wait, simple CSS infinite scroll needs careful calculation.
+       Let's stick to a simple translation for now.
+    */
+}

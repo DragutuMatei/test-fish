@@ -1,0 +1,193 @@
+@import '../../../styles/variables';
+
+.product-filters {
+    color: $foreground;
+
+    h3 {
+        color: $foreground;
+    }
+}
+
+.filter-section {
+    border-bottom: 1px solid $border;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.5rem;
+
+    &:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+}
+
+.filter-trigger {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: $foreground;
+
+    &:hover {
+        background-color: $muted;
+    }
+
+    svg {
+        color: $muted-foreground;
+    }
+}
+
+.filter-content {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+
+    &.is-open {
+        max-height: 2000px; // Increased to allow content to grow naturally
+        opacity: 1;
+        overflow-y: visible; // Avoid internal scrollbars
+    }
+
+    button {
+        color: $muted-foreground;
+        transition: color 0.2s, background-color 0.2s;
+
+        &:hover {
+            color: $foreground;
+            background-color: $muted;
+        }
+
+        &.font-medium {
+            color: $foreground;
+            font-weight: 500;
+        }
+
+        &.text-primary {
+            color: $primary;
+        }
+    }
+}
+
+.subcategory-list {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+    border-left: 2px solid $muted;
+    margin-left: 0.75rem;
+    padding-left: 1rem;
+
+    &.expanded {
+        max-height: 2000px; // Increased to allow nested content to grow
+        opacity: 1;
+        margin-top: 0.25rem;
+    }
+
+    button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+        color: $muted-foreground;
+        transition: all 0.2s;
+
+        &:hover {
+            background-color: $muted;
+            color: $foreground;
+        }
+
+        &.active {
+            color: $primary;
+            font-weight: 500;
+            background-color: rgba($muted, 0.5);
+        }
+    }
+}
+
+.price-slider-container {
+    position: relative;
+    height: 1.5rem;
+    width: 100%;
+    margin: 1rem 0;
+
+    .slider-track-bg {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 0.25rem;
+        background-color: $muted;
+        border-radius: 9999px;
+        transform: translateY(-50%);
+        z-index: 1;
+    }
+
+    .slider-track-active {
+        position: absolute;
+        top: 50%;
+        height: 0.25rem;
+        background-color: $primary;
+        border-radius: 9999px;
+        transform: translateY(-50%);
+        z-index: 2;
+    }
+
+    /* Range Input Customization */
+    input[type=range] {
+        position: absolute;
+        pointer-events: none;
+        -webkit-appearance: none;
+        appearance: none;
+        z-index: 3;
+        height: 100%;
+        width: 100%;
+        opacity: 1;
+        background: transparent;
+        cursor: pointer;
+
+        &:focus {
+            outline: none;
+        }
+
+        /* Webkit (Chrome, Safari, Edge) */
+        &::-webkit-slider-thumb {
+            pointer-events: all;
+            width: 1rem;
+            height: 1rem;
+            -webkit-appearance: none;
+            border-radius: 50%;
+            background: $background;
+            border: 2px solid $primary;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-top: -0.375rem;
+        }
+
+        /* Firefox */
+        &::-moz-range-thumb {
+            pointer-events: all;
+            width: 1rem;
+            height: 1rem;
+            border: none;
+            border-radius: 50%;
+            background: $background;
+            border: 2px solid $primary;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+    }
+
+    .slider-thumb {
+        position: absolute;
+        top: 50%;
+        width: 1rem;
+        height: 1rem;
+        background-color: $background;
+        border: 2px solid $primary;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 4;
+        pointer-events: none;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+}

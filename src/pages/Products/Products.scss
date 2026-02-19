@@ -1,0 +1,80 @@
+@import '../../styles/variables';
+
+.products-page {
+    min-height: 100vh;
+    background-color: $background;
+
+    .products-content {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+
+        @media (min-width: $lg) {
+            flex-direction: row;
+        }
+    }
+
+    .filters-sidebar {
+        flex-shrink: 0;
+
+        // Mobile Drawer Styles
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 80%;
+        max-width: 300px;
+        background-color: $background;
+        z-index: 50;
+        padding: 1rem;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+        overflow-y: auto;
+        border-right: 1px solid $border;
+
+        &.active,
+        &.open {
+            transform: translateX(0);
+        }
+
+        @media (min-width: $lg) {
+            position: static;
+            height: auto;
+            width: 16rem; // w-64 equivalent
+            max-width: none;
+            transform: none;
+            background-color: transparent;
+            padding: 0;
+            border-right: none;
+            display: block;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+
+            button {
+                background: none;
+                border: none;
+                color: $foreground;
+                cursor: pointer;
+            }
+        }
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 40;
+        backdrop-filter: blur(2px);
+    }
+
+    .products-grid-area {
+        flex: 1;
+    }
+}

@@ -1,0 +1,80 @@
+@import '../../../styles/variables';
+
+.product-section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    background-color: rgba($muted, 0.5); // bg-muted/50
+
+    @media (min-width: $md) {
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+    }
+
+    .section-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 2.5rem;
+
+        .header-text {
+            .section-title {
+                font-size: 1.875rem; // 3xl
+                font-weight: 700;
+                margin-bottom: 0.5rem;
+
+                @media (min-width: $md) {
+                    font-size: 2.25rem;
+                }
+
+                // 4xl
+            }
+
+            .section-subtitle {
+                color: $muted-foreground;
+                margin: 0;
+            }
+        }
+
+        .view-all-btn {
+            // Hidden on mobile by d-md-flex classes in JSX
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+            border-radius: $radius;
+            font-size: 0.875rem; // text-sm
+            font-weight: 500;
+            border: 1px solid $border;
+            background-color: $background;
+            color: $foreground;
+            height: 2.25rem; // h-9
+            padding: 0 1rem;
+            transition: all 0.2s;
+
+            &:hover {
+                background-color: $accent;
+                color: $accent-foreground;
+            }
+
+            .icon {
+                width: 1rem;
+                height: 1rem;
+            }
+        }
+    }
+
+    .products-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+
+        @media (min-width: $sm) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media (min-width: $lg) {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+}

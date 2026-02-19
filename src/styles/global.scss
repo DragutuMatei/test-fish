@@ -1,0 +1,127 @@
+@import 'variables';
+@import 'utilities';
+
+@font-face {
+    font-family: "Cousine";
+    font-style: normal;
+    font-weight: 700;
+    src: url("https://fonts.gstatic.com/s/cousine/v25/d6lKkaHaS8NbL7uJKSA.woff2") format("woff2");
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;900&display=swap');
+
+* {
+    box-sizing: border-box;
+    border-color: $border;
+}
+.main-content{
+    margin-top: 80px;
+}
+body {
+    margin: 0;
+    font-family: $font-sans;
+    background-color: $background;
+    color: $foreground;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+    background: none;
+}
+
+// Container
+.container {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 1rem;
+    padding-left: 1rem;
+
+    @media (min-width: $sm) {
+        max-width: 640px;
+    }
+
+    @media (min-width: $md) {
+        max-width: 768px;
+    }
+
+    @media (min-width: $lg) {
+        max-width: 1024px;
+    }
+
+    @media (min-width: $xl) {
+        max-width: 1280px;
+    }
+
+    @media (min-width: $xxl) {
+        max-width: 1536px;
+    }
+}
+
+// Utilities replaced with standard classes
+.text-primary {
+    color: $primary;
+}
+
+.bg-primary {
+    background-color: $primary;
+}
+
+.text-white {
+    color: $foreground;
+}
+
+.d-flex {
+    display: flex;
+}
+
+.align-center {
+    align-items: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (min-width: $md) {
+    .d-md-block {
+        display: block;
+    }
+
+    .d-md-none {
+        display: none;
+    }
+
+    .d-md-flex {
+        display: flex;
+    }
+}
+
+@media (min-width: $lg) {
+    .d-lg-flex {
+        display: flex;
+    }
+
+    .d-lg-none {
+        display: none;
+    }
+}

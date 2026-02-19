@@ -1,0 +1,303 @@
+@import '../../../styles/variables';
+
+.hero-section {
+    position: relative;
+    overflow: hidden;
+
+    .hero-background {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), $background, rgba(20, 184, 166, 0.1));
+        transition: all 1s;
+    }
+
+    .hero-container {
+        padding-top: 1.6875rem;
+        padding-bottom: 1.6875rem;
+
+        @media (min-width: $md) {
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+        }
+    }
+
+    .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        align-items: center;
+
+        @media (min-width: $lg) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    .hero-content {
+        .badge-promo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: $radius;
+            border: 1px solid rgba($primary, 0.2);
+            padding: 0.125rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            white-space: nowrap;
+            color: $primary;
+            background-color: rgba($primary, 0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 2.25rem; // 4xl
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 0 0 1.5rem 0;
+
+            @media (min-width: $md) {
+                font-size: 3rem;
+            }
+
+            // 5xl
+            @media (min-width: $lg) {
+                font-size: 3.75rem;
+            }
+
+            // 6xl
+
+            .text-primary {
+                color: $primary;
+            }
+        }
+
+        .hero-description {
+            font-size: 1.125rem; // lg
+            color: $muted-foreground;
+            margin: 0 0 1.5rem 0;
+            max-width: 36rem;
+            line-height: 1.625;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding-top: 1rem;
+
+            @media (min-width: $sm) {
+                flex-direction: row;
+            }
+
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                white-space: nowrap;
+                font-weight: 500;
+                transition: all 0.2s;
+                height: 2.5rem; // h-10
+                border-radius: $radius;
+                padding-left: 2rem;
+                padding-right: 2rem;
+                font-size: 1rem;
+
+                &.btn-primary {
+                    background-color: $primary;
+                    color: $primary-foreground;
+                    border: none;
+
+                    &:hover {
+                        background-color: rgba($primary, 0.9);
+                    }
+                }
+
+                &.btn-outline {
+                    border: 1px solid $border;
+                    background-color: $background;
+                    color: $foreground;
+
+                    &:hover {
+                        background-color: $accent;
+                        color: $accent-foreground;
+                    }
+                }
+
+                .icon {
+                    width: 1.25rem;
+                    height: 1.25rem;
+                }
+            }
+        }
+
+        .hero-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            padding-top: 2rem;
+            font-size: 0.875rem;
+            color: $muted-foreground;
+
+            .feature-item {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+
+                .icon-primary {
+                    color: $primary;
+                    width: 1.25rem;
+                    height: 1.25rem;
+                }
+            }
+        }
+    }
+
+    .hero-media {
+        position: relative;
+        animation: slideInRight 0.7s ease-out;
+
+        .media-wrapper {
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            /* Clip path approximation for "soft corner" or just normal rounded */
+            /* Tailwind clip-soft-corner-br is custom, ignored for now */
+
+            .hero-image {
+                width: 100%;
+                height: 400px;
+                object-fit: cover;
+
+                @media (min-width: $md) {
+                    height: 500px;
+                }
+            }
+
+            .media-overlay {
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(to top right, rgba($primary, 0.2), transparent, rgba($accent, 0.2));
+                pointer-events: none;
+            }
+        }
+
+        .floating-card {
+            position: absolute;
+            bottom: -1.5rem;
+            left: -1.5rem;
+            background-color: $card;
+            color: $card-foreground;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid $border;
+
+            .card-content {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+
+                .icons-row {
+                    display: flex;
+                    margin-left: -0.5rem;
+                    /* -space-x-2 */
+
+                    .icon-circle {
+                        width: 2.5rem;
+                        height: 2.5rem;
+                        border-radius: 9999px;
+                        border: 2px solid $background;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 1.125rem;
+                        margin-left: -0.5rem;
+
+                        &:first-child {
+                            margin-left: 0;
+                        }
+
+                        &.icon-fishing {
+                            background-color: rgba($primary, 0.2);
+                        }
+
+                        &.icon-gear {
+                            background-color: rgba($accent, 0.2);
+                        }
+
+                        &.icon-fish {
+                            background-color: $secondary;
+                        }
+                    }
+                }
+
+                .text-content {
+                    p {
+                        margin: 0;
+                    }
+
+                    .card-number {
+                        font-weight: 700;
+                        font-size: 1.5rem;
+                    }
+
+                    .card-label {
+                        font-size: 0.875rem;
+                        color: $muted-foreground;
+                    }
+                }
+            }
+        }
+    }
+
+    .carousel-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 3rem;
+
+        .control-btn {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 9999px;
+            background-color: $background;
+            border: 1px solid $border;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+
+            &:hover {
+                transform: scale(1.1);
+            }
+
+            svg {
+                width: 1.25rem;
+                height: 1.25rem;
+            }
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 0.5rem;
+
+            .dot {
+                width: 0.5rem;
+                height: 0.5rem;
+                border-radius: 9999px;
+                background-color: rgba($muted-foreground, 0.3);
+                transition: all 0.2s;
+
+                &:hover {
+                    background-color: rgba($muted-foreground, 0.5);
+                }
+
+                &.active {
+                    width: 2rem;
+                    background-color: $primary;
+                }
+            }
+        }
+    }
+}

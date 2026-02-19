@@ -1,0 +1,505 @@
+@import '../../../styles/variables';
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100; // Increased to be above everything else
+    background-color: $background;
+    transition: all 0.3s;
+    border-bottom: 1px solid $border;
+
+    .top-bar {
+        background-color: $primary;
+        color: $primary-foreground;
+        padding: 0.5rem 0;
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem; // text-sm
+        }
+    }
+
+    .main-nav-container {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+
+        .main-nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+    }
+
+    .branding-section {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
+        flex: 1;
+
+        @media (min-width: $md) {
+            flex: initial;
+        }
+
+        .logo-container {
+            width: 3rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+            color: $primary;
+
+            &:hover {
+                transform: scale(1.1);
+            }
+
+            .logo-svg {
+                display: block;
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        .branding-text {
+            h1 {
+                font-size: 1.25rem; // text-xl
+                font-weight: 700;
+                margin: 0;
+                color: $foreground;
+            }
+
+            p {
+                font-size: 0.75rem; // text-xs
+                color: $muted-foreground;
+                margin: 0;
+            }
+        }
+    }
+
+    .desktop-nav {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+
+        .nav-item {
+            position: relative;
+            padding: 0.5rem 0;
+            font-weight: 500;
+            color: $foreground;
+            transition: color 0.2s;
+
+            &:hover {
+                color: $primary;
+            }
+
+            &.active {
+                color: $primary;
+
+                &::after {
+                    content: '';
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    right: 0;
+                    height: 2px;
+                    background-color: $primary;
+                    border-radius: 9999px;
+                }
+            }
+        }
+
+        .nav-item.dropdown-container {
+            position: relative;
+
+            .dropdown-trigger {
+                background: none;
+                border: none;
+                padding: 0.5rem 0; // Match other nav items
+                font: inherit;
+                color: inherit;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 0.25rem;
+
+                &:hover {
+                    color: $primary;
+                }
+            }
+
+            .dropdown-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 260px;
+                overflow: visible; // Ensure flyout is not clipped
+                background-color: rgba($background, 0.95);
+                backdrop-filter: blur(12px);
+                border: 1px solid rgba($primary, 0.2);
+                border-radius: $radius;
+                padding: 0.5rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0.25rem;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(10px);
+                transition: all 0.2s ease;
+                box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+                z-index: 10000; // Super high z-index
+
+                // Bridge to parent
+                &::after {
+                    content: '';
+                    position: absolute;
+                    top: -20px;
+                    left: 0;
+                    width: 100%;
+                    height: 20px;
+                    background: transparent;
+                }
+
+                &::before {
+                    content: '';
+                    position: absolute;
+                    top: -6px;
+                    left: 2rem;
+                    width: 12px;
+                    height: 12px;
+                    background-color: rgba($background, 0.95);
+                    border-top: 1px solid rgba($primary, 0.2);
+                    border-left: 1px solid rgba($primary, 0.2);
+                    transform: rotate(45deg);
+                }
+            }
+
+            &:hover .dropdown-menu {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            // Dropdown Categories - Now handled mostly by JSX/Tailwind for Accordion style
+            .dropdown-category {
+                // Keep minimal styling if needed, but remove the flyout logic
+                position: relative;
+            }
+
+
+            .category-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.75rem;
+                font-weight: 500;
+                color: $foreground;
+                padding: 0.75rem 1rem;
+                border-radius: $radius;
+                text-decoration: none;
+                transition: all 0.2s;
+                position: relative; // Ensure z-index works if needed
+
+                .category-content {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.75rem;
+                }
+
+                .category-icon {
+                    font-size: 1.1rem;
+                }
+
+                .chevron-right {
+                    opacity: 0.5;
+                    transition: opacity 0.2s;
+                }
+            }
+        }
+    }
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    @media (min-width: $sm) {
+        gap: 1rem;
+    }
+
+    .search-wrapper {
+        position: relative;
+
+        input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
+            padding: 0.5rem 1rem;
+            padding-right: 2.5rem;
+            color: $white;
+            width: 200px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+
+            &:focus {
+                background: rgba(0, 0, 0, 0.5);
+                border-color: $primary;
+                width: 250px;
+                outline: none;
+            }
+        }
+
+        button {
+            position: absolute;
+            right: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            padding: 0.25rem;
+
+            &:hover {
+                color: $primary;
+            }
+        }
+    }
+
+    .action-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem; // Larger touch target
+        height: 2.5rem;
+        border-radius: 50%; // Circle
+        color: $foreground;
+        transition: all 0.2s;
+        position: relative; // For badge
+        background: rgba(255, 255, 255, 0.05); // Subtle background
+        border: none;
+        cursor: pointer;
+
+        &:hover {
+            background-color: $primary;
+            color: $black; // Content black on hover
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba($primary, 0.3);
+        }
+
+
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: $primary;
+            color: $black;
+            font-size: 0.7rem;
+            font-weight: bold;
+            width: 1.25rem;
+            height: 1.25rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid $background;
+        }
+
+        svg {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+    }
+
+    .mobile-toggle {
+        display: block; // Default
+
+        @media (min-width: $lg) {
+            display: none; // Hidden on desktop
+        }
+    }
+}
+
+.mobile-search {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid $border;
+    width: 100%;
+
+    .search-input-wrapper {
+        position: relative;
+        width: 100%;
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: $muted-foreground;
+            z-index: 10;
+        }
+
+        input {
+            width: 100%;
+            height: 3rem; // h-12
+            padding-left: 2.5rem;
+            padding-right: 1rem;
+            border: 1px solid $border;
+            border-radius: $radius;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: $foreground;
+            font-size: 1rem;
+
+            &:focus {
+                outline: none;
+                border-color: $primary;
+                background-color: $background;
+            }
+        }
+    }
+}
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 20rem; // w-80
+    background-color: $background;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+    border-right: 1px solid $border;
+
+    &.open {
+        transform: translateX(0);
+    }
+
+    .mobile-menu-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem;
+        border-bottom: 1px solid $border;
+
+        .branding {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+
+            .logo-placeholder {
+                font-size: 1.5rem;
+            }
+        }
+
+        button {
+            background: none;
+            border: none;
+            color: $foreground;
+            cursor: pointer;
+        }
+    }
+
+    .mobile-nav {
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        overflow-y: auto; // Scrollable
+        max-height: calc(100vh - 140px);
+
+        .mobile-nav-item {
+            text-align: left;
+            padding: 0.75rem 0.75rem;
+            border-radius: $radius;
+            font-weight: 500;
+            color: $foreground;
+            transition: background-color 0.2s;
+            text-decoration: none;
+            display: block;
+            background: none;
+            border: none;
+            width: 100%;
+
+            &:hover {
+                background-color: rgba($primary, 0.1);
+                color: $primary;
+            }
+
+            &.active {
+                background-color: $primary;
+                color: $black;
+            }
+        }
+
+        .mobile-nav-group {
+            .mobile-group-title {
+                padding: 0.625rem 0.75rem;
+                font-weight: 500;
+                color: $muted-foreground;
+                font-size: 0.9rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+            }
+
+            .mobile-group-content {
+                padding-left: 0.5rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0.25rem;
+
+                .mobile-category-item {
+                    .mobile-nav-subitem {
+                        display: block;
+                        padding: 0.5rem 0.75rem;
+                        font-size: 0.95rem;
+                        color: $foreground;
+                        text-decoration: none;
+                        font-weight: 600;
+                        border-radius: $radius;
+                        transition: all 0.2s;
+
+                        &:hover {
+                            color: $primary;
+                            background-color: rgba($primary, 0.1);
+                        }
+                    }
+
+                    .mobile-subcategory-list {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 0.25rem;
+                        padding-left: 1rem;
+                        margin-top: 0.25rem;
+                        border-left: 1px solid $border;
+                        margin-left: 0.75rem;
+
+                        .mobile-nav-subitem-child {
+                            display: block;
+                            padding: 0.35rem 0.75rem;
+                            font-size: 0.875rem;
+                            color: rgba($foreground, 0.7); // Brighter than muted
+                            text-decoration: none;
+                            border-radius: $radius;
+                            transition: all 0.2s;
+
+                            &:hover {
+                                color: $foreground;
+                                background-color: rgba(255, 255, 255, 0.05);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,86 @@
+@import '../../../styles/variables';
+
+.products-hero {
+    position: relative;
+    padding: 3rem 0;
+    overflow: hidden;
+    background: linear-gradient(to right, $primary, darken($primary, 10%)); // Fallback if accent not defined, or use variable if exists
+    color: $black;
+
+    @media (min-width: $md) {
+        padding: 4rem 0;
+    }
+
+    .hero-background {
+        position: absolute;
+        inset: 0;
+        opacity: 0.1;
+        pointer-events: none;
+
+        .glow {
+            position: absolute;
+            width: 18rem;
+            height: 18rem;
+            background: white;
+            border-radius: 50%;
+            filter: blur(64px);
+        }
+
+        .glow-top-right {
+            top: 0;
+            right: 0;
+        }
+
+        .glow-bottom-left {
+            bottom: 0;
+            left: 0;
+        }
+    }
+
+    .hero-title {
+        font-size: 1.875rem; // 3xl
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: $black;
+
+        @media (min-width: $md) {
+            font-size: 3rem; // 5xl
+        }
+    }
+
+    .hero-subtitle {
+        font-size: 1.125rem; // lg
+        color: rgba(0, 0, 0, 0.9);
+    }
+
+    .hero-clip-bottom {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 2rem;
+        background-color: $background;
+        clip-path: polygon(0 100%, 100% 0, 100% 100%);
+        transform: translateY(1px); // Fix sub-pixel rendering gaps
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animate-slide-in-left {
+    animation: slideInLeft 0.5s ease-out forwards;
+}
+
+.delay-100 {
+    animation-delay: 0.1s;
+}

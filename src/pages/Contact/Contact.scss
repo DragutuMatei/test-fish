@@ -1,0 +1,247 @@
+@import '../../styles/variables';
+
+.contact-page {
+    padding-top: $header-height;
+    background-color: $background;
+    min-height: 100vh;
+    color: $foreground;
+
+    .contact-hero {
+        background: linear-gradient(135deg, rgba($primary, 0.1) 0%, rgba($background, 1) 100%);
+        padding: 4rem 0;
+        text-align: center;
+        margin-bottom: 3rem;
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+
+            h1 {
+                font-size: 3rem;
+                font-weight: 700;
+                margin-bottom: 1rem;
+                color: $foreground;
+            }
+
+            p {
+                font-size: 1.25rem;
+                color: $muted-foreground;
+            }
+        }
+    }
+
+    .contact-content {
+        padding-bottom: 4rem;
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+
+            @media (min-width: $lg) {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        .card {
+            background-color: rgba($white, 0.05);
+            border: 1px solid rgba($white, 0.1);
+            border-radius: $radius;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+
+            h2 {
+                font-size: 1.75rem;
+                font-weight: 700;
+                margin-bottom: 0.5rem;
+            }
+
+            h3 {
+                font-size: 1.5rem;
+                font-weight: 600;
+                margin-bottom: 1.5rem;
+                padding-bottom: 0.5rem;
+                border-bottom: 1px solid rgba($border, 0.5);
+            }
+
+            .subtitle {
+                color: $muted-foreground;
+                margin-bottom: 2rem;
+            }
+        }
+
+        .contact-form-section {
+            form {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+
+                .form-group-row {
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    gap: 1.5rem;
+
+                    @media (min-width: $md) {
+                        grid-template-columns: 1fr 1fr;
+                    }
+                }
+
+                .form-group {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.5rem;
+
+                    label {
+                        font-weight: 500;
+                        font-size: 0.9rem;
+                    }
+
+                    input,
+                    textarea {
+                        background-color: rgba($white, 0.05);
+                        border: 1px solid rgba($white, 0.1);
+                        border-radius: $radius;
+                        padding: 0.75rem 1rem;
+                        color: $foreground;
+                        font-size: 1rem;
+                        transition: all 0.2s;
+
+                        &:focus {
+                            outline: none;
+                            border-color: $primary;
+                            background-color: rgba($white, 0.1);
+                        }
+
+                        &::placeholder {
+                            color: $muted-foreground;
+                        }
+                    }
+
+                    textarea {
+                        resize: vertical;
+                        min-height: 120px;
+                    }
+                }
+
+                .submit-btn {
+                    background-color: $primary;
+                    color: $primary-foreground;
+                    border: none;
+                    border-radius: $radius;
+                    padding: 1rem;
+                    font-weight: 600;
+                    font-size: 1rem;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 0.5rem;
+                    transition: all 0.2s;
+
+                    &:hover {
+                        background-color: darken($primary, 5%);
+                        transform: translateY(-2px);
+                    }
+                }
+            }
+        }
+
+        .contact-info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+
+            .info-list {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+
+                .info-item {
+                    display: flex;
+                    gap: 1rem;
+
+                    .icon {
+                        width: 2.5rem;
+                        height: 2.5rem;
+                        border-radius: 50%;
+                        background-color: rgba($primary, 0.1);
+                        color: $primary;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        flex-shrink: 0;
+                    }
+
+                    div {
+                        h4 {
+                            font-weight: 600;
+                            margin-bottom: 0.25rem;
+                        }
+
+                        p {
+                            color: $muted-foreground;
+                            font-size: 0.95rem;
+                            line-height: 1.5;
+
+                            a {
+                                color: inherit;
+                                text-decoration: none;
+                                transition: color 0.2s;
+
+                                &:hover {
+                                    color: $primary;
+                                }
+                            }
+
+                            &.sub-text {
+                                font-size: 0.85rem;
+                                opacity: 0.8;
+                                margin-top: 0.25rem;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .business-hours {
+                margin-top: 2rem;
+                padding-top: 2rem;
+                border-top: 1px solid rgba($border, 0.5);
+
+                h4 {
+                    font-weight: 600;
+                    margin-bottom: 1rem;
+                }
+
+                ul {
+                    list-style: none;
+                    padding: 0;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.5rem;
+
+                    li {
+                        display: flex;
+                        justify-content: space-between;
+                        font-size: 0.95rem;
+                        color: $muted-foreground;
+
+                        span:first-child {
+                            color: $foreground;
+                        }
+                    }
+                }
+            }
+
+            .map-card {
+                padding: 0;
+                overflow: hidden;
+
+                iframe {
+                    display: block; // Remove extra space
+                    filter: grayscale(100%) invert(100%); // Dark mode map hack
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,193 @@
+@import '../../styles/variables';
+
+.product-info {
+    .product-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: $text-primary;
+    }
+
+    .product-meta {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+        font-size: 0.875rem;
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+
+            .stars {
+                color: #fbbf24; // Gold
+            }
+
+            .count {
+                color: $text-muted;
+            }
+        }
+
+        .sku {
+            color: $text-muted;
+        }
+    }
+
+    .price-container {
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+        margin-bottom: 2rem;
+
+        .current-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: $text-primary;
+        }
+
+        .old-price {
+            font-size: 1.25rem;
+            text-decoration: line-through;
+            color: $text-muted;
+        }
+    }
+
+    .benefits-section {
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid $gray-7;
+
+        .short-desc {
+            color: $text-secondary;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .benefits-list {
+            list-style: none;
+            padding: 0;
+
+            li {
+                margin-bottom: 0.5rem;
+                color: $text-secondary;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+        }
+    }
+
+    .stock-status {
+        margin-bottom: 1.5rem;
+
+        .in-stock {
+            color: #4ade80; // Green
+            font-weight: 500;
+        }
+
+        .out-of-stock {
+            color: #ef4444; // Red
+            font-weight: 500;
+        }
+    }
+
+    .actions-container {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        height: 3rem;
+
+        .quantity-selector {
+            display: flex;
+            border: 1px solid $gray-7;
+            border-radius: $border-radius-md;
+            overflow: hidden;
+
+            button {
+                width: 2.5rem;
+                background: $gray-4;
+                border: none;
+                color: $text-primary;
+                cursor: pointer;
+                font-size: 1.25rem;
+
+                &:hover {
+                    background: $gray-6;
+                }
+            }
+
+            input {
+                width: 3rem;
+                text-align: center;
+                background: transparent;
+                border: none;
+                color: $text-primary;
+                font-weight: 500;
+                appearance: none;
+                -moz-appearance: textfield;
+
+                &::-webkit-outer-spin-button,
+                &::-webkit-inner-spin-button {
+                    -webkit-appearance: none;
+                    margin: 0;
+                }
+            }
+        }
+
+        .add-to-cart-btn {
+            flex: 1;
+            background-color: $accent-color;
+            color: #000;
+            border: none;
+            border-radius: $border-radius-md;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: $transition-base;
+
+            &:hover {
+                background-color: darken($accent-color, 10%);
+            }
+        }
+
+        .wishlist-btn {
+            width: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 1px solid $gray-7;
+            border-radius: $border-radius-md;
+            color: $text-primary;
+            cursor: pointer;
+            font-size: 1.25rem;
+            transition: $transition-base;
+
+            &:hover {
+                background: $gray-4;
+                color: $accent-color;
+                border-color: $accent-color;
+            }
+        }
+    }
+
+    .delivery-info {
+        background-color: $gray-4;
+        padding: 1rem;
+        border-radius: $border-radius-md;
+
+        p {
+            margin-bottom: 0.5rem;
+            color: $text-secondary;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+}
